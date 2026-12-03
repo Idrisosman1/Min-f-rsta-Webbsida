@@ -2,122 +2,386 @@
 <html lang="sv">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mitt studentliv</title>
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="En studentguide till kursen ITE130 vid Mälardalens universitet.">
+  <meta name="theme-color" content="#00352d">
+  <title>Studentliv på MDU | ITE130</title>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-<llink rel="stylesheet" href="css/style.css">
+  <!-- Bootstrap 4.6 ger ett responsivt rutnät och färdiga gränssnittskomponenter. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <style>
+    /* MDU:s profilfärger: skogsgrönt, varm orange och en mjuk krämvit bakgrund. */
+    :root {
+      --mdu-ink: #00352d;
+      --mdu-orange: #d53e10;
+      --mdu-cream: #fcf4eb;
+      --mdu-paper: #fffefe;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--mdu-cream);
+      color: #233238;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .navbar,
+    .site-footer {
+      background: var(--mdu-ink);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: .03em;
+    }
+
+    .navbar .nav-link {
+      color: rgba(255, 255, 255, .86);
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link:focus {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(213, 62, 16, .32), transparent 25rem),
+        linear-gradient(135deg, var(--mdu-ink), #075b49);
+      color: #fff;
+      overflow: hidden;
+      padding: 5.5rem 0;
+    }
+
+    .hero-label {
+      color: var(--mdu-cream);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 4.7rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.05;
+      max-width: 760px;
+    }
+
+    .hero-copy {
+      color: rgba(255, 255, 255, .86);
+      font-size: 1.15rem;
+      max-width: 620px;
+    }
+
+    .btn-mdu {
+      background: var(--mdu-orange);
+      border-color: var(--mdu-orange);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-mdu:hover,
+    .btn-mdu:focus {
+      background: #bd330b;
+      border-color: #bd330b;
+      color: #fff;
+    }
+
+    .section-space {
+      padding-bottom: 4.5rem;
+      padding-top: 4.5rem;
+    }
+
+    .eyebrow {
+      color: var(--mdu-ink);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      color: var(--mdu-ink);
+      font-weight: 750;
+      letter-spacing: -.025em;
+    }
+
+    .feature-card,
+    .story-card,
+    .schedule-card {
+      background: var(--mdu-paper);
+      border: 0;
+      border-radius: 1rem;
+      box-shadow: 0 .6rem 1.8rem rgba(0, 53, 45, .08);
+      height: 100%;
+    }
+
+    .feature-card {
+      border-top: 4px solid var(--mdu-orange);
+    }
+
+    .feature-card h3 {
+      color: var(--mdu-ink);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .story-card {
+      background: #f8e6d9;
+      border-left: 5px solid var(--mdu-orange);
+    }
+
+    .story-quote {
+      color: var(--mdu-ink);
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .git-card {
+      background: var(--mdu-ink);
+      border-radius: 1rem;
+      color: #fff;
+    }
+
+    .git-card h2 {
+      color: var(--mdu-cream);
+    }
+
+    .git-card code {
+      background: rgba(255, 255, 255, .12);
+      border-radius: .25rem;
+      color: #fff;
+      padding: .15rem .35rem;
+    }
+
+    .table thead th {
+      background: var(--mdu-ink);
+      border: 0;
+      color: #fff;
+    }
+
+    .table td,
+    .table th {
+      padding: .85rem;
+      vertical-align: middle;
+    }
+
+    .contact-panel {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 .6rem 1.8rem rgba(0, 53, 45, .08);
+    }
+
+    .form-control:focus {
+      border-color: var(--mdu-ink);
+      box-shadow: 0 0 0 .2rem rgba(0, 53, 45, .2);
+    }
+
+    .site-footer {
+      color: rgba(255, 255, 255, .82);
+      padding: 1.5rem 0;
+    }
+
+    .site-footer a {
+      color: var(--mdu-cream);
+    }
+
+    /* Bevara innehållets läsbarhet även när besökaren föredrar mindre rörelse. */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Mitt studentliv</h1>
-    <p>Min första webbsida i Interaktiva gränssnitt.</p>
-  </header>
-  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
-    <a class="nav-link text-white" href="#om">Om mig</a>
-    <a class="nav-link text-white" href="#studier">Studier</a>
-    <a class="nav-link text-white" href="#kontakt">Kontakt</a>
+  <!-- Hopplänken gör det enklare att navigera med tangentbord och skärmläsare. -->
+  <a class="sr-only sr-only-focusable" href="#innehall">Hoppa till innehållet</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Huvudmeny">
+    <div class="container">
+      <a class="navbar-brand" href="#start">MDU <span class="font-weight-normal">/ ITE130</span></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#huvudmeny"
+        aria-controls="huvudmeny" aria-expanded="false" aria-label="Visa eller dölj menyn">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="huvudmeny">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="#kursen">Kursen</a></li>
+          <li class="nav-item"><a class="nav-link" href="#berattelse">Student berättar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#git">Git-fakta</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
   </nav>
-  <main>
 
-<div class="jumbotron">
-    <h1>Välkommen till mitt studentliv!</h1>
-    <p>Här berättar jag om mina studier inom interaktionsdesign och vad jag lär mig.</p>
-    <a href="#om" class="btn btn-primary">Läs mer</a>
-</div>
-
-    <section id="om">
-      <h2>Om mig</h2>
-      <p>Jag studerar interaktionsdesign och lär mig HTML och CSS.</p>
-      <h3>Mitt mål</h3>
-      <p>Jag vill skapa <strong>användarvänliga</strong> webbsidor och lär mig genom att <em>testa själv</em>.</p>
-    </section>
-    <section id="studier">
-      <h2>Det här lär jag mig</h2>
-      <ul>
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>Git</li>
-      </ul>
-      <h3>Så arbetar jag</h3>
-      <ol>
-        <li>Skriver kod i VS Code</li>
-        <li>Sparar filen</li>
-        <li>Testar i webbläsaren</li>
-      </ol>
-      <article>
-        <h3>Min första kod</h3>
-        <p>Så här ser en HTML-rubrik ut:</p>
-        <pre><code>&lt;h1&gt;Hej världen!&lt;/h1&gt;</code></pre>
-      </article>
-    </section>
-    <section>
-      <h2>Mitt studieschema</h2>
-      <table>
-        <caption>Exempel på en studievecka</caption>
-        <thead>
-          <tr><th>Dag</th><th>Aktivitet</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Måndag</td><td>HTML</td></tr>
-          <tr><td>Tisdag</td><td>CSS</td></tr>
-        </tbody>
-      </table>
-    </section>
-    <aside>
-      <h2>Tips</h2>
-      <blockquote>Ta ett steg i taget och testa det du lär dig.</blockquote>
-      <p>Läs mer på <a href="https://developer.mozilla.org/">MDN Web Docs</a>.</p>
-    </aside>
-    <section id="kontakt">
-      <h2>Kontakt</h2>
-      <form>
-        <label for="namn">Namn:</label>
-        <input type="text" id="namn" name="namn">
-        <label for="meddelande">Meddelande:</label>
-        <textarea id="meddelande" name="meddelande"></textarea>
-        <button type="button">Skicka</button>
-      </form>
-      <small>Formuläret är bara ett exempel och skickar inget.</small>
-    </section>
-
-<div class="container my-4">
-
-<div class="row">
-    <div class="col-md-4 mb-3">
-        <div class="card">
-            <div class="card-body">
-                <h3 class="text-primary">HTML</h3>
-                <p>HTML bygger upp innehållet på en webbsida.</p>
-            </div>
-        </div>
+  <header class="hero" id="start">
+    <div class="container">
+      <p class="hero-label mb-3">Mälardalens universitet · ITE130</p>
+      <h1>Bygg din första idé till något på riktigt.</h1>
+      <p class="hero-copy mt-4">
+        En studentguide till interaktiva gränssnitt, kreativt kodande och allt du upptäcker längs vägen.
+      </p>
+      <a class="btn btn-mdu btn-lg mt-3" href="#kursen">Utforska kursen <span aria-hidden="true">&rarr;</span></a>
     </div>
+  </header>
 
-    <div class="col-md-4 mb-3">
-        <div class="card">
-            <div class="card-body">
-                <h3 class="text-success">CSS</h3>
-                <p>CSS bestämmer hur webbsidan ser ut.</p>
-            </div>
+  <main id="innehall">
+    <section class="section-space" id="kursen" aria-labelledby="kursrubrik">
+      <div class="container">
+        <div class="row align-items-end mb-4">
+          <div class="col-lg-8">
+            <p class="eyebrow mb-2">Nyfikenhet först</p>
+            <h2 class="section-title display-4 mb-2" id="kursrubrik">Välkommen till ITE130</h2>
+            <p class="text-muted mb-0">Små experiment blir till gränssnitt som människor faktiskt kan använda.</p>
+          </div>
         </div>
-    </div>
 
-    <div class="col-md-4 mb-3">
-        <div class="card">
-            <div class="card-body">
-                <h3 class="text-danger">Bootstrap</h3>
-                <p>Bootstrap hjälper oss skapa responsiva webbsidor.</p>
-            </div>
+        <!-- Bootstrap-rutnätet staplar korten på små skärmar och placerar dem i tre kolumner på större. -->
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <article class="feature-card p-4">
+              <p class="eyebrow mb-2">01 / Struktur</p>
+              <h3>HTML berättar</h3>
+              <p class="mb-0">Skapa sidans innehåll och ge rubriker, länkar och formulär en tydlig mening.</p>
+            </article>
+          </div>
+          <div class="col-md-4 mb-3">
+            <article class="feature-card p-4">
+              <p class="eyebrow mb-2">02 / Uttryck</p>
+              <h3>CSS formar</h3>
+              <p class="mb-0">Välj färg, typografi och layout för att göra innehållet lätt och roligt att hitta.</p>
+            </article>
+          </div>
+          <div class="col-md-4 mb-3">
+            <article class="feature-card p-4">
+              <p class="eyebrow mb-2">03 / Utforskande</p>
+              <h3>Testa och förbättra</h3>
+              <p class="mb-0">Prova i webbläsaren, be om återkoppling och iterera. Första versionen är en början.</p>
+            </article>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="pb-5" id="berattelse" aria-labelledby="berattelserubrik">
+      <div class="container">
+        <div class="story-card p-4 p-md-5">
+          <div class="row align-items-center">
+            <div class="col-lg-4 mb-3 mb-lg-0">
+              <p class="eyebrow mb-2">Student berättar</p>
+              <h2 class="section-title mb-0" id="berattelserubrik">Från tom fil till aha!</h2>
+            </div>
+            <div class="col-lg-8">
+              <blockquote class="story-quote mb-3">
+                "Jag trodde att jag behövde kunna allt innan jag började. Men när jag byggde en liten sida,
+                testade den och ändrade en sak i taget började bitarna falla på plats."
+              </blockquote>
+              <p class="text-muted mb-0"><strong>En ITE130-student</strong> · En fiktiv studentberättelse</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space pt-4" id="git" aria-labelledby="gitrubrik">
+      <div class="container">
+        <div class="git-card p-4 p-md-5">
+          <div class="row">
+            <div class="col-lg-4 mb-3 mb-lg-0">
+              <p class="eyebrow text-white-50 mb-2">Verktygslådan</p>
+              <h2 class="h2 mb-0" id="gitrubrik">Git, i korthet</h2>
+            </div>
+            <div class="col-lg-8">
+              <p>Git sparar historiken över ändringar i projektet. Du kan prova idéer, se vad som ändrats och gå tillbaka till en tidigare version.</p>
+              <div class="row">
+                <div class="col-sm-4 mb-3 mb-sm-0"><code>git status</code><br><small>Se vad som ändrats</small></div>
+                <div class="col-sm-4 mb-3 mb-sm-0"><code>git add</code><br><small>Välj ändringar</small></div>
+                <div class="col-sm-4"><code>git commit</code><br><small>Spara en version</small></div>
+              </div>
+              <p class="small text-white-50 mt-3 mb-0">Tips: skriv ett kort commit-meddelande som beskriver varför ändringen gjordes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-5" aria-labelledby="veckorubrik">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5 mb-4">
+            <p class="eyebrow mb-2">En lagom plan</p>
+            <h2 class="section-title" id="veckorubrik">En vecka i taget</h2>
+            <p class="text-muted">Exempel på hur du kan dela upp övandet. Anpassa efter kursens aktuella upplägg.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="schedule-card p-3 p-md-4">
+              <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                  <caption class="sr-only">Exempel på en studievecka</caption>
+                  <thead>
+                    <tr><th scope="col">Dag</th><th scope="col">Fokus</th><th scope="col">Litet mål</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Måndag</th><td>HTML</td><td>Bygg sidans stomme</td></tr>
+                    <tr><th scope="row">Onsdag</th><td>CSS</td><td>Hitta färger och form</td></tr>
+                    <tr><th scope="row">Fredag</th><td>Git & test</td><td>Spara och visa upp</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space pt-4" id="kontakt" aria-labelledby="kontaktrubrik">
+      <div class="container">
+        <div class="contact-panel p-4 p-md-5">
+          <div class="row">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+              <p class="eyebrow mb-2">Dela en idé</p>
+              <h2 class="section-title" id="kontaktrubrik">Vad vill du bygga?</h2>
+              <p class="text-muted mb-0">Använd formuläret som en skiss för ett framtida projekt. Det skickar inget ännu.</p>
+            </div>
+            <div class="col-lg-7">
+              <form>
+                <div class="form-group">
+                  <label for="namn">Ditt namn</label>
+                  <input class="form-control" type="text" id="namn" name="namn" autocomplete="name" placeholder="Exempel: Alex">
+                </div>
+                <div class="form-group">
+                  <label for="ide">Din idé</label>
+                  <textarea class="form-control" id="ide" name="ide" rows="3" placeholder="En sida som hjälper studenter att..."></textarea>
+                </div>
+                <button class="btn btn-mdu" type="button">Spara idén lokalt</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between">
+      <p class="mb-2 mb-sm-0">En övningssida för ITE130 vid MDU.</p>
+      <a href="#start">Till sidans början &uarr;</a>
     </div>
-</div>
-
-</div>
-
-</main>
-  <footer>
-    <p>Skapad som en övning i HTML och CSS.</p>
   </footer>
+
+  <!-- Bootstrap 4:s kollapsmeny använder jQuery och Popper. -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
 </body>
 </html>
